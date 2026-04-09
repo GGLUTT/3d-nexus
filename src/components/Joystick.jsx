@@ -2,6 +2,8 @@ import { useGLTF, ContactShadows } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 
+const MODEL_URL = `${import.meta.env.BASE_URL}models/controller.glb`
+
 function easeInOut(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t }
 
 function lerp4(a, b, c, d, t) {
@@ -18,7 +20,7 @@ const FRAMES = [
 ]
 
 function Joystick({ scrollProgress }) {
-  const { scene } = useGLTF('/models/controller.glb')
+  const { scene } = useGLTF(MODEL_URL)
   const groupRef = useRef()
   const startTime = useRef(null)
 
@@ -68,7 +70,7 @@ function Joystick({ scrollProgress }) {
     <>
       <directionalLight position={[10, 10, 5]} intensity={2} color="#a855f7" />
       <pointLight position={[-10, -10, -5]} intensity={5} color="#3b82f6" />
-      <ContactShadows position={[0, -1, 0]} opacity={0.5} scale={10} blur={2} />
+      <ContactShadows position={[0, -1, 0]} opacity={0.3} scale={8} blur={3} frames={1} />
       <group ref={groupRef}>
         <primitive object={scene} rotation={[Math.PI / 2, Math.PI, 0]} />
       </group>
@@ -77,3 +79,5 @@ function Joystick({ scrollProgress }) {
 }
 
 export default Joystick
+
+useGLTF.preload(MODEL_URL)

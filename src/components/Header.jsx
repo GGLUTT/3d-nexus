@@ -59,7 +59,7 @@ export default function Header() {
           }}
         >
           <img
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt="Nexus Game Club"
               style={{ height: 56, width: 'auto', objectFit: 'contain', display: 'block' }}
           />

@@ -262,9 +262,9 @@ export default function Overlay() {
             }}
           >
             {[
-              { src:'/phone.png', label:'Nexus Club App',title:'Book via Mobile', row:'1 / 3', col:'1 / 2', accent:'#a855f7' },
-              { src:'/mac.png',   label:'Workstation',   title:'Mac Zone',        row:'1 / 2', col:'2 / 3', accent:'#60a5fa' },
-              { src:'/pc.png',    label:'CS:GO & FPS',  title:'Gaming Screens',  row:'2 / 3', col:'2 / 3', accent:'#f97316' },
+              { src:`${import.meta.env.BASE_URL}phone.png`, label:'Nexus Club App',title:'Book via Mobile', row:'1 / 3', col:'1 / 2', accent:'#a855f7' },
+              { src:`${import.meta.env.BASE_URL}mac.png`,   label:'Workstation',   title:'Mac Zone',        row:'1 / 2', col:'2 / 3', accent:'#60a5fa' },
+              { src:`${import.meta.env.BASE_URL}pc.png`,    label:'CS:GO & FPS',  title:'Gaming Screens',  row:'2 / 3', col:'2 / 3', accent:'#f97316' },
             ].map(({ src, label, title, row, col, accent }) => (
               <div
                 key={src}

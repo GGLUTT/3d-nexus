@@ -45,7 +45,7 @@ export default function Footer() {
           <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
             {/* Logo */}
             <img
-              src="/logo.png"
+              src={`${import.meta.env.BASE_URL}logo.png`}
               alt="Nexus Game Club"
               style={{ height: 64, width: 'auto', objectFit: 'contain', display: 'block' }}
             />
